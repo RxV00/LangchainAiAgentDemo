@@ -1,0 +1,69 @@
+Metadata-Version: 2.4
+Name: langchain-ai-agent-demo
+Version: 0.1.0
+Summary: Multi-agent system with Claude for test-driven development
+Author-email: Agent Demo <demo@example.com>
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: langgraph>=0.2.27
+Requires-Dist: langchain>=0.2.14
+Requires-Dist: pydantic>=2.7
+Requires-Dist: pydantic-settings>=2.4
+Requires-Dist: anthropic>=0.39
+Requires-Dist: fastapi>=0.110
+Requires-Dist: uvicorn>=0.30
+Requires-Dist: GitPython>=3.1
+Requires-Dist: opentelemetry-sdk>=1.26
+Requires-Dist: opentelemetry-exporter-otlp>=1.26
+Requires-Dist: chromadb>=0.5
+Requires-Dist: rich>=13.7
+Requires-Dist: structlog>=24.1
+Requires-Dist: tenacity>=8.2
+Provides-Extra: dev
+Requires-Dist: pytest>=8.2; extra == "dev"
+Requires-Dist: pytest-cov>=5.0; extra == "dev"
+Requires-Dist: pytest-xdist>=3.5; extra == "dev"
+Requires-Dist: hypothesis>=6.100; extra == "dev"
+Requires-Dist: black>=24.4; extra == "dev"
+Requires-Dist: ruff>=0.5; extra == "dev"
+Requires-Dist: mypy>=1.10; extra == "dev"
+Requires-Dist: bandit>=1.7.9; extra == "dev"
+Requires-Dist: pip-audit>=2.7; extra == "dev"
+
+# Langchain AI Agent Demo
+
+## Setup
+
+1. Create virtual environment and install deps:
+
+```bash
+cd /Users/rxv/Documents/Coding/Projects/LangchainAiAgentDemo
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt -r requirements-dev.txt
+```
+
+2. Activate later:
+
+```bash
+source .venv/bin/activate
+```
+
+3. Deactivate:
+
+```bash
+deactivate
+```
+
+## Claude modules and API key
+
+This project uses three Claude modules (Planner, Coder, Reviewer). Configure your Anthropic API key:
+
+```bash
+export ANTHROPIC_API_KEY="sk-ant-..."
+# or use a .env file (pydantic-settings will load it)
+```
+
+Coder writes code locally using `write_file` and `apply_patch`, while Planner and Reviewer guide and gate changes.
+
