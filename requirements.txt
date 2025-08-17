@@ -1,0 +1,26 @@
+# Core agent & orchestration
+langgraph>=0.2.27
+langchain>=0.2.14
+pydantic>=2.7
+pydantic-settings>=2.4
+anthropic>=0.39
+
+# API & web (future UI/backends)
+fastapi>=0.110
+uvicorn>=0.30
+
+# VCS & sandbox
+GitPython>=3.1
+docker>=7.0
+
+# Observability (optional, but set up early)
+opentelemetry-sdk>=1.26
+opentelemetry-exporter-otlp>=1.26
+
+# Memory / storage (local-friendly defaults)
+chromadb>=0.5
+
+# Utilities
+rich>=13.7
+structlog>=24.1
+tenacity>=8.2
